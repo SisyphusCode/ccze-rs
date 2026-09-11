@@ -21,7 +21,7 @@ while native components handle analytics and verified reductions.
 - Optional Linux system-integration library APIs behind a Cargo feature
 - Rust 1.75 minimum supported version
 
-## Install on Fedora-based systems
+## Install on DNF/RPM based systems
 
 From the Sisyphus Copr repository:
 
@@ -32,7 +32,7 @@ sudo dnf install ccze-rs
 
 The package owns the standard `ccze` executable path and includes the native
 analytics backend; no compiler is required at runtime. The supported release
-and maintenance target is x86_64 Fedora Linux and compatible Fedora-based systems.
+and maintenance target is x86_64 Fedora Linux and compatible DNF/RPM based systems.
 
 From crates.io:
 
@@ -44,7 +44,7 @@ GFortran is optional for crates.io installs. When it is available, the build
 uses the vector-friendly Fortran analytics engine; otherwise it compiles the
 equivalent portable C implementation.
 
-To build locally on Fedora or a Fedora-based distribution:
+To build locally on Fedora or a DNF/RPM based distribution:
 
 ```console
 sudo dnf install @development-tools rust cargo gcc-gfortran
