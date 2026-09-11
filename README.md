@@ -26,8 +26,7 @@ while native components handle analytics and verified reductions.
 From the Sisyphus Fedora repository:
 
 ```console
-sudo dnf -Syy
-sudo dnf -S ccze-rs
+sudo dnf install ccze-rs
 ```
 
 The package owns the standard `ccze` executable path and includes the native
@@ -44,11 +43,12 @@ GFortran is optional for crates.io installs. When it is available, the build
 uses the vector-friendly Fortran analytics engine; otherwise it compiles the
 equivalent portable C implementation.
 
-To build locally on Fedora or an Fedora-based distribution:
+To build locally on Fedora or a Fedora-based distribution:
 
 ```console
-sudo dnf -S --needed base-devel rust cargo gcc-fortran
-makepkg -si
+sudo dnf install @development-tools rust cargo gcc-gfortran
+make build
+sudo make install
 ```
 
 ## Use
@@ -105,7 +105,7 @@ ccze --backend-info
 
 Run `ccze --help` for all options.
 
-## Fedoraitecture
+## Architecture
 
 ```text
 stdin -> Rust async I/O -> zero-copy token ranges -> ANSI renderer -> stdout
@@ -160,7 +160,7 @@ make test
 Fedora, then build Idris2 from the pinned upstream source checkout:
 
 ```console
-sudo dnf -S --needed agda chez-scheme git base-devel
+sudo dnf install agda chez-scheme git @development-tools
 mkdir -p "$HOME/src"
 git clone --branch v0.8.0 https://github.com/idris-lang/Idris2.git "$HOME/src/Idris2"
 make -C "$HOME/src/Idris2" bootstrap SCHEME=chez PREFIX="$HOME/.local"
