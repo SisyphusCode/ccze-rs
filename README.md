@@ -23,9 +23,10 @@ while native components handle analytics and verified reductions.
 
 ## Install on Fedora-based systems
 
-From the Sisyphus Fedora repository:
+From the Sisyphus Copr repository:
 
 ```console
+sudo dnf copr enable sisyphuscode/ccze-rs
 sudo dnf install ccze-rs
 ```
 
