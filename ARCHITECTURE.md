@@ -40,7 +40,7 @@ the active window is error-level.
 
 `build.rs` selects this implementation when `gfortran` is available. Setting
 `CCZE_FORCE_FORTRAN=1` turns compiler absence or failure into a hard error; the
-ArachOS pacman build uses that setting. The portable C implementation has the
+Fedora pacman build uses that setting. The portable C implementation has the
 same signature and equations.
 
 ## Idris protocol specification
