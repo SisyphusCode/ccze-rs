@@ -23,13 +23,6 @@ while native components handle analytics and verified reductions.
 
 ## Install on DNF/RPM based systems
 
-From the Sisyphus Copr repository:
-
-```console
-sudo dnf copr enable sisyphuscode/ccze-rs
-sudo dnf install ccze-rs
-```
-
 The package owns the standard `ccze` executable path and includes the native
 analytics backend; no compiler is required at runtime. The supported release
 and maintenance target is x86_64 Fedora Linux and compatible DNF/RPM based systems.
