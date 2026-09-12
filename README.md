@@ -21,11 +21,22 @@ while native components handle analytics and verified reductions.
 - Optional Linux system-integration library APIs behind a Cargo feature
 - Rust 1.75 minimum supported version
 
-## Install on DNF/RPM based systems
+## Install on Arch-based systems
 
 The package owns the standard `ccze` executable path and includes the native
 analytics backend; no compiler is required at runtime. The supported release
-and maintenance target is x86_64 Fedora Linux and compatible DNF/RPM based systems.
+and maintenance target is x86_64 Arch Linux and compatible Arch-based systems.
+
+The package is published in the Sisyphus Arch repository. Configure that
+repository as described in [Sisyphus-Repo](https://github.com/SisyphusAeolides/Sisyphus-Repo),
+then install it with pacman:
+
+```console
+sudo pacman -Syu
+sudo pacman -S ccze-rs
+```
+
+### From crates.io
 
 From crates.io:
 
@@ -37,10 +48,10 @@ GFortran is optional for crates.io installs. When it is available, the build
 uses the vector-friendly Fortran analytics engine; otherwise it compiles the
 equivalent portable C implementation.
 
-To build locally on Fedora or a DNF/RPM based distribution:
+To build locally on Arch Linux or another Arch-based distribution:
 
 ```console
-sudo dnf install @development-tools rust cargo gcc-gfortran
+sudo pacman -S --needed base-devel rust gcc-fortran
 make build
 sudo make install
 ```
@@ -150,11 +161,11 @@ make check
 make test
 ```
 
-`make proofs` requires Idris 2 and Agda. Install Agda and Chez Scheme from
-Fedora, then build Idris2 from the pinned upstream source checkout:
+`make proofs` requires Idris 2 and Agda. Install Agda and Chez Scheme on Arch,
+then build Idris2 from the pinned upstream source checkout:
 
 ```console
-sudo dnf install agda chez-scheme git @development-tools
+sudo pacman -S --needed agda chez-scheme git base-devel gcc-fortran
 mkdir -p "$HOME/src"
 git clone --branch v0.8.0 https://github.com/idris-lang/Idris2.git "$HOME/src/Idris2"
 make -C "$HOME/src/Idris2" bootstrap SCHEME=chez PREFIX="$HOME/.local"
