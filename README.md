@@ -21,19 +21,16 @@ while native components handle analytics and verified reductions.
 - Optional Linux system-integration library APIs behind a Cargo feature
 - Rust 1.75 minimum supported version
 
-## Install on Arch-based systems
+## Install on Fedora / RHEL / CentOS Stream
 
 The package owns the standard `ccze` executable path and includes the native
-analytics backend; no compiler is required at runtime. The supported release
-and maintenance target is x86_64 Arch Linux and compatible Arch-based systems.
+analytics backend; no compiler is required at runtime.
 
-The package is published in the Sisyphus Arch repository. Configure that
-repository as described in [Sisyphus-Repo](https://github.com/SisyphusAeolides/Sisyphus-Repo),
-then install it with pacman:
+The package is available from the Sisyphus COPR repository:
 
 ```console
-sudo pacman -Syu
-sudo pacman -S ccze-rs
+sudo dnf copr enable sisyphuscode/ccze-rs
+sudo dnf install ccze-rs
 ```
 
 ### From crates.io
@@ -48,10 +45,10 @@ GFortran is optional for crates.io installs. When it is available, the build
 uses the vector-friendly Fortran analytics engine; otherwise it compiles the
 equivalent portable C implementation.
 
-To build locally on Arch Linux or another Arch-based distribution:
+To build locally on Fedora or a compatible distribution:
 
 ```console
-sudo pacman -S --needed base-devel rust gcc-fortran
+sudo dnf install @development-tools rust cargo gcc-gfortran
 make build
 sudo make install
 ```
@@ -161,11 +158,10 @@ make check
 make test
 ```
 
-`make proofs` requires Idris 2 and Agda. Install Agda and Chez Scheme on Arch,
-then build Idris2 from the pinned upstream source checkout:
+`make proofs` requires Idris 2 and Agda. Install GFortran and Agda, then build Idris2 from the pinned upstream source:
 
 ```console
-sudo pacman -S --needed agda chez-scheme git base-devel gcc-fortran
+sudo dnf install @development-tools gcc-gfortran agda
 mkdir -p "$HOME/src"
 git clone --branch v0.8.0 https://github.com/idris-lang/Idris2.git "$HOME/src/Idris2"
 make -C "$HOME/src/Idris2" bootstrap SCHEME=chez PREFIX="$HOME/.local"
